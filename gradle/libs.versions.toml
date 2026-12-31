@@ -13,6 +13,7 @@ slf4j-simple = { module = "org.slf4j:slf4j-simple", version.ref = "slf4j" }
 
 midnightcfg-api = { module = "dev.jwall64:midnightcfg-api", version.ref="mdcfg" }
 midnightcfg-api-sql = { module = "dev.jwall64:midnightcfg-api-sql", version.ref="mdcfg" }
+midnightcfg-api-sqlv2 = { module = "dev.jwall64:midnightcfg-api-sqlv2", version.ref="mdcfg" }
 midnightcfg-codec-json = { module = "dev.jwall64:midnightcfg-codec-json", version.ref="mdcfg" }
 midnightcfg-codec-nbt = { module = "dev.jwall64:midnightcfg-codec-nbt", version.ref="mdcfg" }
 midnightcfg-minecraft = { module = "dev.jwall64:midnightcfg-platform-minecraft", version.ref="mdcfg" }

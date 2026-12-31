@@ -9,28 +9,33 @@ Utils.setupResources(project, rootProject, "fabric.mod.json")
 
 dependencies {
 
-    minecraft("com.mojang:minecraft:${project.properties["minecraft-version"]}")
-    implementation("net.fabricmc:fabric-loader:${project.properties["fabric-loader-version"]}")
+    minecraft("com.mojang:minecraft:${project.findProperty("minecraft-version")}")
+    implementation("net.fabricmc:fabric-loader:${project.findProperty("fabric-loader-version")}")
 
-    // Fabric API
     listOf(
         "fabric-api-base",
-        "fabric-resource-loader-v0"
+        "fabric-resource-loader-v0",
+        "fabric-lifecycle-events-v1"
     ).forEach { mod ->
-        api(include(fabricApi.module(mod, "${project.properties["fabric-api-version"]}"))!!)
+        implementation(include(fabricApi.module(mod, "${project.findProperty("fabric-api-version")}")!!)!!)
     }
-    api(project(":api"))
-    api(project(":lang"))
 
     compileOnly(libs.jetbrains.annotations)
 
-    include(project(":api")) {
+    shadow(project(":api")) {
         isTransitive = false
     }
-    include(project(":lang")) {
+    shadow(project(":lang")) {
         isTransitive = false
     }
 
+    implementation(project(":api"))
+    implementation(project(":lang"))
+    implementation(libs.midnightcfg.api)
+    implementation(libs.midnightcfg.api)
+    implementation(libs.midnightcfg.api.sql)
+    implementation(libs.midnightcfg.api.sqlv2)
+    implementation(libs.midnightcfg.codec.json)
     implementation(libs.midnightcfg.minecraft)
     implementation("dev.jwall64:databridge:0.13.0-SNAPSHOT")
 
@@ -40,6 +45,6 @@ dependencies {
         "fabric-registry-sync-v0"
     )
     for(mod in testApiModules) {
-        gametestImplementation(fabricApi.module(mod, "${project.properties["fabric-api-version"]}"))
+        gametestImplementation(fabricApi.module(mod, "${project.findProperty("fabric-api-version")}"))
     }
 }
